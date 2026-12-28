@@ -10,7 +10,8 @@
   "content_scripts": [
     {"matches": ["https://course.sjtu.plus/*"], "js": ["community.js"], "run_at": "document_idle"},
     {"matches": ["https://geek.sjtu.edu.cn/course-plus/*"], "js": ["plan.js"], "run_at": "document_idle"},
-    {"matches": ["https://i.sjtu.edu.cn/*"], "js": ["campus.js"], "run_at": "document_idle"}
+    {"matches": ["https://i.sjtu.edu.cn/*"], "js": ["campus.js"], "run_at": "document_idle"},
+    {"matches": ["https://molingyi-1219.github.io/sjtu-course-radar/*"], "js": ["dashboard-bridge.js"], "run_at": "document_idle"}
   ],
   "web_accessible_resources": [{"resources": ["dashboard.html", "dashboard.js", "style.css"], "matches": ["<all_urls>"]}]
 }
