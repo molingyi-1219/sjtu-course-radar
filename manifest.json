@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "SJTU Course Radar",
+  "version": "0.1.0",
+  "description": "将选课社区评分与 Course Plus 课表时间合并展示。",
+  "permissions": ["storage", "alarms", "tabs"],
+  "host_permissions": ["https://course.sjtu.plus/*", "https://geek.sjtu.edu.cn/*", "https://i.sjtu.edu.cn/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "打开课程雷达", "default_popup": "popup.html"},
+  "content_scripts": [
+    {"matches": ["https://course.sjtu.plus/*"], "js": ["community.js"], "run_at": "document_idle"},
+    {"matches": ["https://geek.sjtu.edu.cn/course-plus/*"], "js": ["plan.js"], "run_at": "document_idle"},
+    {"matches": ["https://i.sjtu.edu.cn/*"], "js": ["campus.js"], "run_at": "document_idle"}
+  ],
+  "web_accessible_resources": [{"resources": ["dashboard.html", "dashboard.js", "style.css"], "matches": ["<all_urls>"]}]
+}
